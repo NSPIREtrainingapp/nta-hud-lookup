@@ -51,9 +51,11 @@
     if (!cache[s]) cache[s] = fetch(BASE + s + ".json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     return cache[s].then(function (d) { return d[k] || null; });
   }
+  var lastK = "";
   function run(hudInput) {
     var k = norm(hudInput.value);
-    if (k.length < 5) return;
+    if (k.length < 5 || k === lastK) return;
+    lastK = k;
     lookup(k).then(function (rec) {
       if (!rec) { note(hudInput, "We couldn't find that ID in HUD's public list. Please fill in the property details below.", false); return; }
       var f = {}; Object.keys(LABELS).forEach(function (key) { f[key] = findInput(LABELS[key]); });
